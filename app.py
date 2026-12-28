@@ -17,7 +17,7 @@ def get_db_connection():
         port=int(os.getenv("DB_PORT", "4000")),
         ssl_ca=os.getenv("DB_SSL_CA"),
 ssl_verify_cert=True,
-ssl_verify_identity=True
+ssl_verify_identity=True,
         )
 
 
