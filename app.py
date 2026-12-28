@@ -2,7 +2,7 @@ import os
 from flask import Flask, render_template, request, redirect, url_for, session
 import mysql.connector
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder=".")
 app.secret_key = "agriculture_secret_key"
 
 
@@ -12,7 +12,7 @@ def get_db_connection():
     return mysql.connector.connect(
         host=os.getenv("DB_HOST", "localhost"),
         user=os.getenv("DB_USER", "root"),
-        password=os.getenv("DB_PASSWORD", "kiki@agri2006"),
+        password=os.environ["DB_PASSWORD"],
         database=os.getenv("DB_NAME", "agriculture_management"),
         port=int(os.getenv("DB_PORT", "4000")),
         ssl_ca=os.getenv("DB_SSL_CA") or None
