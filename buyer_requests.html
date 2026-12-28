@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Buyer Requests</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f8e9;
+        }
+
+        .header {
+            background: #2e7d32;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            color: #2e7d32;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #2e7d32;
+            color: white;
+        }
+
+        .status {
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2e7d32;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>Buyer Requests</h1>
+        <p>Agriculture Management System</p>
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+            <h2>Buyer Requests</h2>
+
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Buyer Name</th>
+                    <th>Crop</th>
+                    <th>Quantity</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                </tr>
+
+                <tr>
+                    <td>1</td>
+                    <td>ABC Traders</td>
+                    <td>Rice</td>
+                    <td>500 Kg</td>
+                    <td>Bengaluru</td>
+                    <td class="status">Pending</td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>Green Market</td>
+                    <td>Wheat</td>
+                    <td>300 Kg</td>
+                    <td>Mysuru</td>
+                    <td class="status">Pending</td>
+                </tr>
+            </table>
+
+            <a class="back" href="/admin/dashboard">Back to Dashboard</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Farmer Profile</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f8f3;
+        }
+
+        .header {
+            background: #2e7d32;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            color: #2e7d32;
+            text-align: center;
+        }
+
+        .detail {
+            padding: 15px;
+            margin: 12px 0;
+            background: #f1f8f3;
+            border-radius: 8px;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            padding: 12px;
+            background: #2e7d32;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>Agriculture Management System</h1>
+        <p>Farmer Profile</p>
+    </div>
+
+    <div class="container">
+
+        <h2>My Profile</h2>
+
+        <div class="detail">
+            <span class="label">Name:</span>
+            {{ user.name }}
+        </div>
+
+        <div class="detail">
+            <span class="label">Phone:</span>
+            {{ user.phone }}
+        </div>
+
+        <div class="detail">
+            <span class="label">Username:</span>
+            {{ user.username }}
+        </div>
+
+        <div class="detail">
+            <span class="label">Role:</span>
+            {{ user.role }}
+        </div>
+
+        <a href="/farmer/dashboard" class="back">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+</html>

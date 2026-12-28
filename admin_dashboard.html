@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Agriculture Management System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f8f4;
+            color: #173d2a;
+        }
+
+        /* HEADER */
+        .header {
+            height: 65px;
+            background: #087443;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 28px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .admin-name {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            position: fixed;
+            top: 65px;
+            left: 0;
+            bottom: 0;
+            width: 215px;
+            background: #075b36;
+            padding: 20px 10px;
+            overflow-y: auto;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 13px 15px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .sidebar a:hover {
+            background: #16864e;
+        }
+
+        .sidebar .active {
+            background: #319b55;
+        }
+
+        /* MAIN */
+        .main {
+            margin-left: 215px;
+            padding: 90px 25px 35px;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 230px;
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+            background:
+                linear-gradient(rgba(0,70,35,0.25), rgba(0,70,35,0.25)),
+                url("/static/agriculture-bg.png");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 40px;
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        .hero-content {
+            max-width: 520px;
+        }
+
+        .hero h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        /* STATISTICS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 13px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-left: 5px solid #16864e;
+        }
+
+        .stat-card h3 {
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .stat-card h2 {
+            font-size: 28px;
+            color: #087443;
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .section-title h2 {
+            font-size: 24px;
+            color: #174b32;
+        }
+
+        .section-title p {
+            color: #648171;
+            font-size: 14px;
+        }
+
+        /* MODULE GRID */
+        .modules {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .module {
+            background: white;
+            border-radius: 13px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.09);
+            transition: 0.25s;
+        }
+
+        .module:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.14);
+        }
+
+        .module-image {
+            height: 145px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .module-content {
+            padding: 17px;
+        }
+
+        .module h3 {
+            color: #174b32;
+            margin-bottom: 7px;
+            font-size: 17px;
+        }
+
+        .module p {
+            color: #718078;
+            font-size: 13px;
+            min-height: 35px;
+            margin-bottom: 14px;
+        }
+
+        .module a {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            background: #16864e;
+            color: white;
+            padding: 10px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .module a:hover {
+            background: #087443;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 30px 0 5px;
+            color: #789184;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1100px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .modules {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 800px) {
+            .sidebar {
+                width: 170px;
+            }
+
+            .main {
+                margin-left: 170px;
+            }
+
+            .modules {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 85px 15px 25px;
+            }
+
+            .stats,
+            .modules {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 25px;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="logo">Agriculture Management System</div>
+        <div class="admin-name">Admin</div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <a href="/admin/dashboard" class="active">Dashboard</a>
+
+        <a href="/admin/farmers">Farmers</a>
+
+        <a href="/admin/crops">Crops</a>
+
+        <a href="/admin/fields">Fields</a>
+
+        <a href="/admin/irrigation">Irrigation</a>
+
+        <a href="/admin/fertilizers">Fertilizers</a>
+
+       
+
+        <a href="/admin/harvest">Harvest</a>
+
+        <a href="/admin/expenses">Expenses</a>
+
+        <a href="/admin/sales">Sales</a>
+
+        <a href="/admin/inventory">Inventory</a>
+
+        <a href="/admin/reports">Reports</a>
+
+        <a href="/logout">Logout</a>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <!-- HERO -->
+        <div class="hero">
+
+            <div class="hero-content">
+
+                <h1>Welcome, {{ name }}</h1>
+
+                <p>
+                    Manage farmers, crops, fields, resources and
+                    agricultural activities from one place.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- STATISTICS -->
+        <div class="stats">
+
+            <div class="stat-card">
+                <h3>Total Farmers</h3>
+                <h2>{{ total_farmers }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Crops</h3>
+                <h2>{{ total_crops }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Inventory Items</h3>
+                <h2>{{ total_inventory }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Sales</h3>
+                <h2>Rs. {{ total_sales }}</h2>
+            </div>
+
+        </div>
+
+        <!-- MODULES -->
+        <div class="section-title">
+
+            <h2>Management Modules</h2>
+
+            <p>Quick access to all modules</p>
+
+        </div>
+
+        <div class="modules">
+
+            <!-- FARMERS -->
+            <div class="module">
+
+                <div class="module-image"
+                     style="background-image: url('/static/farmers.jpg');"></div>
+
+                <div class="module-content">
+
+                    <h3>Farmers</h3>
+
+                    <p>Manage farmer details and information.</p>
+
+                    <a href="/admin/farmers">Go to Farmers</a>
+
+                </div>
+
+            </div>
+
+
+            <!-- CROPS -->
+            <div class="module">
+
+                <div class="module-image"
+                     style="background-image: url('/static/crops.jpg');"></div>
+
+                <div class="module-content">
+
+                    <h3>Crops</h3>
+
+                    <p>Manage crop information and production.</p>
+
+                    <a href="/admin/crops">Go to Crops</a>
+
+                </div>
+
+            </div>
+
+
+            <!-- FIELDS -->
+            <div class="module">
+
+                <div class="module-image"
+                     style="background-image: url('/static/fields.jpg');"></div>
+
+                <div class="module-content">
+
+                    <h3>Fields</h3>
+
+                    <p>Manage farm fields and area details.</p>
+
+                    <a href="/admin/fields">Go to Fields</a>
+
+                </div>
+
+            </div>
+
+
+            <!-- IRRIGATION -->
+            <div class="module">
+
+                <div class="module-image"
+                     style="background-image: url('/static/irrigation.jpg');"></div>
+
+                <div class="module-content">
+
+                    <h3>Irrigation</h3>
+
+                    <p>Manage irrigation and water sources.</p>
+
+                    <a href="/admin/irrigation">Go to Irrigation</a>
+
+                </div>
+
+            </div>
+
+
+            <!-- FERTILIZERS -->
+            <div class="module">
+
+                <div class="module-image"
+                     style="background-image: url('/static/fertilizers.jpg');"></div>
+
+                <div class="module-content">
+
+                    <h3>Fertilizers</h3>
+
+                    <p>Manage fertilizer information and prices.</p>
+
+                    <a href="/admin/fertilizers">Go to Fertilizers</a>
+
+                </div>
+
+            </div>
+
+
+           
+
+
+            <!-- HARVEST -->
+            <div class="module">
+
+                <div class="module-image"
+                     style="background-image: url('/static/harvest.jpg');"></div>
+
+                <div class="module-content">
+
+                    <h3>Harvest</h3>
+
+                    <p>Manage crop harvest records.</p>
+
+                    <a href="/admin/harvest">Go to Harvest</a>
+
+                </div>
+
+            </div>
+
+
+            <!-- EXPENSES -->
+            <div class="module">
+
+                <div class="module-image"
+                     style="background-image: url('/static/expenses.jpg');"></div>
+
+                <div class="module-content">
+
+                    <h3>Expenses</h3>
+
+                    <p>Track agricultural expenses.</p>
+
+                    <a href="/admin/expenses">Go to Expenses</a>
+
+                </div>
+
+            </div>
+
+
+            <!-- SALES -->
+            <div class="module">
+
+                <div class="module-image"
+                     style="background-image: url('/static/sales.jpg');"></div>
+
+                <div class="module-content">
+
+                    <h3>Sales</h3>
+
+                    <p>Manage crop sales records.</p>
+
+                    <a href="/admin/sales">Go to Sales</a>
+
+                </div>
+
+            </div>
+
+
+            <!-- INVENTORY -->
+            <div class="module">
+
+                <div class="module-image"
+                     style="background-image: url('/static/inventory.jpg');"></div>
+
+                <div class="module-content">
+
+                    <h3>Inventory</h3>
+
+                    <p>Manage agricultural stock items.</p>
+
+                    <a href="/admin/inventory">Go to Inventory</a>
+
+                </div>
+
+            </div>
+
+
+            <!-- REPORTS -->
+            <div class="module">
+
+                <div class="module-image"
+                     style="background-image: url('/static/reports.jpg');"></div>
+
+                <div class="module-content">
+
+                    <h3>Reports</h3>
+
+                    <p>View agricultural statistics and reports.</p>
+
+                    <a href="/admin/reports">Go to Reports</a>
+
+                </div>
+
+            </div>
+
+
+            
+
+
+        <!-- BUYER REQUESTS -->
+            <div class="module">
+
+                <div class="module-image"
+                     style="background-image: url('/static/buyers.jpg');"></div>
+
+                <div class="module-content">
+
+                    <h3>Buyer Requests</h3>
+
+                    <p>View and manage crop buyer requests.</p>
+
+                    <a href="/buyer-requests">Go to Requests</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer">
+            Agriculture Management System
+        </div>
+
+    </div>
+
+</body>
+</html>

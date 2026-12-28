@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Farmers</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f8f3;
+        }
+
+        .header {
+            background: #2e7d32;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .title {
+            color: #2e7d32;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: #388e3c;
+            color: white;
+            padding: 15px;
+        }
+
+        td {
+            padding: 14px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f5faf6;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 22px;
+            background: #2e7d32;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>Agriculture Management System</h1>
+        <p>Manage Farmers</p>
+    </div>
+
+    <div class="container">
+
+        <h2 class="title">Registered Farmers</h2>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Location</th>
+                <th>Farm Area</th>
+            </tr>
+
+            {% for farmer in farmers %}
+            <tr>
+                <td>{{ farmer.farmer_id }}</td>
+                <td>{{ farmer.name }}</td>
+                <td>{{ farmer.phone }}</td>
+                <td>{{ farmer.location }}</td>
+                <td>{{ farmer.farm_area }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+ <a href="/admin/dashboard" style="display:inline-block; background-color:#2e7d32; color:white; padding:12px 22px; margin-top:25px; border-radius:8px; text-decoration:none;">Back to Dashboard</a>    
+</div>
+
+</body>
+</html>

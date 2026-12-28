@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reports</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f8f3;
+        }
+
+        .header {
+            background: #2e7d32;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .welcome {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            border-top: 5px solid #2e7d32;
+        }
+
+        .card h2 {
+            margin: 5px 0;
+            color: #2e7d32;
+            font-size: 32px;
+        }
+
+        .card p {
+            margin: 0;
+            color: #555;
+            font-size: 17px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 18px;
+            background: #2e7d32;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .back:hover {
+            background: #1b5e20;
+        }
+
+        @media (max-width: 800px) {
+            .report-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .report-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>Agriculture Management System</h1>
+        <p>Reports</p>
+    </div>
+
+    <div class="container">
+
+        <div class="welcome">
+            <h2>Overall Agriculture Report</h2>
+            <p>Summary of the records managed in the system.</p>
+        </div>
+
+        <div class="report-grid">
+
+            <div class="card">
+                <h2>{{ total_farmers }}</h2>
+                <p>Total Farmers</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ total_crops }}</h2>
+                <p>Total Crops</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ total_fields }}</h2>
+                <p>Total Fields</p>
+            </div>
+
+            <div class="card">
+             <h2>Rs. {{ total_inventory }}</h2>
+<p>Total Inventory Value</p>
+            </div>
+
+            <div class="card">
+                <h2>Rs. {{ total_expenses }}</h2>
+                <p>Total Expenses</p>
+            </div>
+
+            <div class="card">
+                <h2>Rs. {{ total_sales }}</h2>
+                <p>Total Sales</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ total_harvest }}</h2>
+                <p>Harvest Records</p>
+            </div>
+
+        </div>
+
+        <a href="/admin/dashboard" class="back">Back to Dashboard</a>
+
+    </div>
+
+</body>
+</html>

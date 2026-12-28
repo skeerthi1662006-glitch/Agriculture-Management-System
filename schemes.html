@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Government Schemes & Subsidies</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f8e9;
+        }
+
+        .header {
+            background: #2e7d32;
+            color: white;
+            padding: 18px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #2e7d32;
+        }
+
+        .back {
+            background: #2e7d32;
+            color: white;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .scheme-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .scheme {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+            border-left: 5px solid #2e7d32;
+        }
+
+        .scheme h3 {
+            color: #2e7d32;
+            margin-top: 0;
+        }
+
+        .scheme p {
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .apply {
+            display: inline-block;
+            margin-top: 10px;
+            background: #66bb6a;
+            color: white;
+            padding: 9px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        Government Schemes & Subsidies
+    </div>
+
+    <div class="container">
+
+        <div class="top">
+            <h2>Farmer Support Schemes</h2>
+
+            <a href="/farmer/dashboard" class="back">
+                Back to Dashboard
+            </a>
+        </div>
+
+        <div class="scheme-container">
+
+            <div class="scheme">
+                <h3>PM-KISAN</h3>
+
+                <p>
+                    Financial support scheme for eligible farmer families.
+                </p>
+
+                <p>
+                    <span class="label">Eligibility:</span>
+                    Eligible landholding farmer families.
+                </p>
+
+                <p>
+                    <span class="label">Benefit:</span>
+                    Direct financial assistance.
+                </p>
+
+                <button class="apply" onclick="showDetails('pmkisan', this)">View Details</button>
+            </div>
+
+
+            <div class="scheme">
+                <h3>Pradhan Mantri Fasal Bima Yojana</h3>
+
+                <p>
+                    Crop insurance support for farmers against eligible crop losses.
+                </p>
+
+                <p>
+                    <span class="label">Eligibility:</span>
+                    Eligible farmers growing notified crops.
+                </p>
+
+                <p>
+                    <span class="label">Benefit:</span>
+                    Crop insurance coverage.
+                </p>
+
+                <button class="apply" onclick="showDetails('fasal', this)">View Details</button>
+            </div>
+
+
+            <div class="scheme">
+                <h3>Soil Health Card Scheme</h3>
+
+                <p>
+                    Provides soil health information to help farmers manage their soil.
+                </p>
+
+                <p>
+                    <span class="label">Eligibility:</span>
+                    Farmers who want soil health information.
+                </p>
+
+                <p>
+                    <span class="label">Benefit:</span>
+                    Information about soil nutrients and fertilizer needs.
+                </p>
+
+              <button class="apply" onclick="showDetails('soil', this)">View Details</button>  
+            </div>
+
+
+            <div class="scheme">
+                <h3>Agriculture Infrastructure Fund</h3>
+
+                <p>
+                    Supports eligible agricultural infrastructure and related projects.
+                </p>
+
+                <p>
+                    <span class="label">Eligibility:</span>
+                    Eligible agricultural stakeholders and projects.
+                </p>
+
+                <p>
+                    <span class="label">Benefit:</span>
+                    Support for agricultural infrastructure development.
+                </p>
+
+               <button class="apply" onclick="showDetails('aif', this)">View Details</button>
+            </div>
+
+        </div>
+
+    </div>
+
+<script>
+function showDetails(scheme, button) {
+
+    if (button.nextElementSibling &&
+        button.nextElementSibling.classList.contains("details")) {
+        button.nextElementSibling.remove();
+        return;
+    }
+
+    var details = document.createElement("div");
+    details.className = "details";
+
+    if (scheme === "pmkisan") {
+        details.innerHTML =
+            "<b>Details:</b><br>" +
+            "Provides financial support to eligible farmer families.<br><br>" +
+            "<b>How to Apply:</b><br>" +
+            "Check eligibility and apply through the official government portal.";
+    }
+
+    else if (scheme === "fasal") {
+        details.innerHTML =
+            "<b>Details:</b><br>" +
+            "Provides crop insurance support against eligible crop losses.<br><br>" +
+            "<b>How to Apply:</b><br>" +
+            "Check the notified crops and insurance requirements, then apply through the appropriate official channel.";
+    }
+
+    else if (scheme === "soil") {
+        details.innerHTML =
+            "<b>Details:</b><br>" +
+            "Provides soil information to help farmers manage nutrients and fertilizers.<br><br>" +
+            "<b>How to Apply:</b><br>" +
+            "Contact the nearest agriculture or soil testing service for registration and testing.";
+    }
+
+    else if (scheme === "aif") {
+        details.innerHTML =
+            "<b>Details:</b><br>" +
+            "Supports eligible agricultural infrastructure projects.<br><br>" +
+            "<b>How to Apply:</b><br>" +
+            "Check the eligibility requirements and submit the required application through the official channel.";
+    }
+
+    details.style.marginTop = "10px";
+    details.style.padding = "10px";
+    details.style.background = "#f1f8e9";
+    details.style.borderRadius = "6px";
+    details.style.color = "#333";
+    details.style.fontSize = "14px";
+    details.style.lineHeight = "1.5";
+
+    button.parentNode.insertBefore(details, button.nextSibling);
+}
+</script>
+
+</body>
+</html>
