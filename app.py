@@ -2,20 +2,20 @@ import os
 from flask import Flask, render_template, request, redirect, url_for, session
 import mysql.connector
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder=".")
 app.secret_key = "agriculture_secret_key"
 
 
-
-# Connect to MySQL
 def get_db_connection():
     return mysql.connector.connect(
-        host=os.getenv("DB_HOST", "localhost"),
-        user=os.getenv("DB_USER", "root"),
-        password=os.getenv("DB_PASSWORD", "kiki@agri2006"),
-        database=os.getenv("DB_NAME", "agriculture_management"),
-        port=int(os.getenv("DB_PORT", "4000")),
-        ssl_ca=os.getenv("DB_SSL_CA") or None
+        host=os.environ["DB_HOST"],
+        port=4000,
+        user=os.environ["DB_USER"],
+        password=os.environ["DB_PASSWORD"],
+        database="agriculture_management",
+        ssl_ca="/etc/ssl/certs/ca-certificates.crt",
+        ssl_verify_cert=True,
+        ssl_verify_identity=True
     )
 
 
@@ -726,6 +726,57 @@ def logout():
 
     return redirect(url_for("home"))
 
+# Labour Management
+@app.route("/admin/labour", methods=["GET", "POST"])
+def labour_management():
+
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    if session["role"] != "admin":
+        return redirect(url_for("login"))
+
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    if request.method == "POST":
+        name = request.form["labour_name"]
+        phone = request.form["phone"]
+        work_type = request.form["work_type"]
+        wage = request.form["wage"]
+
+        cursor.execute("""
+            INSERT INTO labour
+            (labour_name, phone, work_type, wage)
+            VALUES (%s, %s, %s, %s)
+        """, (name, phone, work_type, wage))
+
+        conn.commit()
+
+        cursor.close()
+        conn.close()
+
+        return redirect(url_for("labour_management"))
+
+    cursor.execute("SELECT * FROM labour")
+    labours = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    return render_template("labour.html", labours=labours)
+
+# Buyer Requests
+@app.route("/buyer-requests")
+def buyer_requests():
+
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    if session["role"] != "admin":
+        return redirect(url_for("login"))
+
+    return render_template("buyer_requests.html")
 
 
 if __name__ == "__main__":
