@@ -15,9 +15,9 @@ def get_db_connection():
         password=os.environ["DB_PASSWORD"],
         database=os.getenv("DB_NAME", "agriculture_management"),
         port=int(os.getenv("DB_PORT", "4000")),
-        ssl_ca=os.getenv("DB_SSL_CA"),
+        ssl_ca=os.getenv("DB_SSL_CA") or None,
 ssl_verify_cert=True,
-ssl_verify_identity=True,
+ssl_verify_identity=True
         )
 
 
